@@ -24,9 +24,9 @@ sanitizeTree 後依數字來源 ID 排序。獨立封面不算正文。
 
 ## 辨識
 
-參考 Mihon Desktop 3d7652e30698508aa0c17798104037708d879b02 的 SharedSpreadMatching。
-來源：https://github.com/AltairCardinal/mihon-desktop/blob/3d7652e30698508aa0c17798104037708d879b02/domain/src/commonMain/kotlin/mihon/domain/reader/SharedSpreadMatching.kt
-只採邊緣取樣/評分，不移植閱讀器狀態管理。保留相應 Apache-2.0 授權和歸屬。
+辨識實作位於獨立套件 `comic-spread-matching`。KCC 呼叫 AUTO 策略並將套件索引映回來源 ID；以下規則與門檻保持原有行為。
+
+辨識演算法的來源與授權說明見 `comic-spread-matching` 的 [NOTICE](https://github.com/kevin823lin/comic-spread-matching/blob/v0.1.2/NOTICE)。
 
 50 個高度樣本，y=floor(i*height/50)；左 x=min(2,width-1)，右 x=max(0,width-3)。
 RTL 比較前頁左側、後頁右側；LTR 反向。透明像素以白底合成。

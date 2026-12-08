@@ -14,6 +14,7 @@
 - `space_preflight.py` 會被 KCC 依絕對檔案路徑獨立載入，不能新增套件相對 import 破壞此介面。
 - 跑與變更相關且能驗證行為的測試。快速命令：根目錄執行 `.venv/Scripts/python.exe -B -m unittest discover -s tests -v`；小型 CLI 另加 `-p integration_cli.py`；KCC 從 kcc 目錄以 `../.venv/Scripts/python.exe` 執行同樣的 unittest discover。
 - 完整實際驗收使用既有背景腳本及 callback，不輪詢；失敗先診斷，不自動重跑整輪。
+- 啟動採用佇列 callback 的背景工作後，只完成不依賴背景結果的獨立工作並結束當輪；收到 callback 前，不主動查詢任何執行進度或完成狀態，包括程序檢查、程序等待、日誌或報告輪詢。實際收到 callback 訊息後，才能讀取報告並繼續後續工作。
 
 ## 文件與工作紀錄
 

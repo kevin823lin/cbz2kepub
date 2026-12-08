@@ -33,6 +33,8 @@ converter 的專案根路徑由模組檔案位置推算，供預設 config、KCC
 
 啟用章內配對時，KCC 在數字來源 ID 確定後逐章分析原圖，章首 1／2 與正文各自完成跨頁辨識。worker 依最終分組取得兩頁的原生裁切候選，以共同垂直範圍和內容高度分別編碼。XHTML 以各張圖片的實際寬高宣告 viewport。主程序依最終 spine 順序寫入 work 內的 v3 `pairing.json`，分別保存章首與正文證據。wrapper 在發布前以各卷的實際圖片標頭、XHTML viewport、來源 ID 及左右頁屬性交叉核對。規格與欄位見[章內配對與共同裁切](chapter-pairing.md)。
 
+辨識與章內分組由獨立套件 `comic-spread-matching` 執行，KCC 的 `chapter_pairing` 保留來源 ID 驗證、排序與 v3 報告轉換。KCC 使用 AUTO 策略及剪枝分析；共同幾何、縮放與圖片 worker 仍由 KCC 負責。wrapper 透過 KCC 的依賴取得套件，沒有直接 import。
+
 ## KCC 維護介面
 
 KCC 的實作版本由主專案 gitlink 指定。`v12.1.4` tag 保留為原始基準。

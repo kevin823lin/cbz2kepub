@@ -23,6 +23,8 @@ uv pip sync --python .venv/Scripts/python.exe requirements.lock
 
 不需要 editable install；7z 必須可從 PATH 使用。
 
+跨頁辨識套件由 KCC 的依賴宣告引入。更新其固定 Git commit 或 PyPI 版本時，同步更新本專案的 `requirements.lock`。
+
 ## 測試
 
 在主專案根目錄執行：

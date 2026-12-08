@@ -6,6 +6,8 @@ cffi==2.1.1
     # via mozjpeg-lossless-optimization
 charset-normalizer==3.5.2
     # via requests
+comic-spread-matching==0.1.2
+    # via -r kcc/requirements.txt
 idna==3.20
     # via requests
 mozjpeg-lossless-optimization==1.3.2
@@ -17,7 +19,9 @@ numpy==2.5.4
 packaging==26.3
     # via -r kcc/requirements.txt
 pillow==13.0.0
-    # via -r kcc/requirements.txt
+    # via
+    #   -r kcc/requirements.txt
+    #   comic-spread-matching
 psutil==7.2.2
     # via -r kcc/requirements.txt
 pycparser==3.12
